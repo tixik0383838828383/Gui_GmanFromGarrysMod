@@ -1,4 +1,3 @@
-
 local player = game.Players.LocalPlayer
 local TeleportService = game:GetService("TeleportService")
 local HttpService = game:GetService("HttpService")
@@ -29,9 +28,9 @@ end)
 local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
 
 local Window = Rayfield:CreateWindow({
-   Name = "Custom Hub | Enhanced",
-   LoadingTitle = "Загрузка скрипта...",
-   LoadingSubtitle = "by You",
+   Name = "tix Hub",
+   LoadingTitle = "loading script...",
+   LoadingSubtitle = "by tixik|tks",
    ConfigurationSaving = {
       Enabled = false,
       FolderName = nil, 
@@ -46,15 +45,15 @@ local Window = Rayfield:CreateWindow({
 })
 
 -- Вкладки с красивыми иконками (используются Lucide Icons)
-local MoveTab = Window:CreateTab("Передвижение", "person-standing")
-local VisualTab = Window:CreateTab("Визуалы", "eye")
-local PlayerTab = Window:CreateTab("Игроки", "users")
-local MiscTab = Window:CreateTab("Сервер / Разное", "server")
-local NewTab = Window:CreateTab("Новое", "sparkles")
+local MoveTab = Window:CreateTab("movement", "person-standing")
+local VisualTab = Window:CreateTab("visual", "eye")
+local PlayerTab = Window:CreateTab("players", "users")
+local MiscTab = Window:CreateTab("server / other", "server")
+local NewTab = Window:CreateTab("other stuff", "sparkles")
 
 Rayfield:Notify({
-   Title = "Скрипт загружен",
-   Content = "Добро пожаловать в обновленный GUI!",
+   Title = "script loaded!!",
+   Content = "welcome dude",
    Duration = 5,
    Image = "check",
 })
@@ -148,7 +147,7 @@ RunService.Stepped:Connect(function()
 end)
 
 MoveTab:CreateSlider({
-   Name = "Скорость ходьбы (WalkSpeed)",
+   Name = "WalkSpeed",
    Range = {16, 500},
    Increment = 1,
    Suffix = "Speed",
@@ -160,7 +159,7 @@ MoveTab:CreateSlider({
 })
 
 MoveTab:CreateSlider({
-   Name = "Сила прыжка (JumpPower)",
+   Name = "JumpPower",
    Range = {50, 500},
    Increment = 1,
    Suffix = "Power",
@@ -177,7 +176,7 @@ local flyForce
 local flySpeed = 50
 
 local FlyToggle = MoveTab:CreateKeybind({
-   Name = "Полет (Нажми F)",
+   Name = "fly (press F)",
    CurrentKeybind = "F",
    HoldToInteract = false,
    Flag = "FlyBind",
@@ -238,9 +237,9 @@ local function getPlayerNames()
 end
 
 local TPDropdown = PlayerTab:CreateDropdown({
-   Name = "Телепорт к игроку",
+   Name = "Teleport to player",
    Options = getPlayerNames(),
-   CurrentOption = {"Выбрать игрока"},
+   CurrentOption = {"select player"},
    MultipleOptions = false,
    Flag = "TPDropdown", 
    Callback = function(Option)
@@ -253,7 +252,7 @@ local TPDropdown = PlayerTab:CreateDropdown({
 })
 
 PlayerTab:CreateButton({
-   Name = "Обновить список игроков",
+   Name = "update list",
    Callback = function()
         TPDropdown:Refresh(getPlayerNames())
    end,
@@ -263,14 +262,14 @@ PlayerTab:CreateButton({
 -- СЕРВЕР И РАЗНОЕ (Rejoin, Server Hop, Kick)
 ---------------------------------------------------------
 MiscTab:CreateButton({
-   Name = "Перезайти (Rejoin)",
+   Name = "Rejoin",
    Callback = function()
         TeleportService:Teleport(game.PlaceId, player)
    end,
 })
 
 MiscTab:CreateButton({
-   Name = "Сменить сервер (Server Hop)",
+   Name = "Server Hop",
    Callback = function()
         local servers = {}
         local success, result = pcall(function()
@@ -287,23 +286,23 @@ MiscTab:CreateButton({
                 local randomServer = servers[math.random(1, #servers)]
                 TeleportService:TeleportToPlaceInstance(game.PlaceId, randomServer, player)
             else
-                Rayfield:Notify({Title = "Ошибка", Content = "Свободных серверов нет", Duration = 3})
+                Rayfield:Notify({Title = "error", Content = "no free servers", Duration = 3})
             end
         else
-            Rayfield:Notify({Title = "Ошибка", Content = "Ошибка подключения", Duration = 3})
+            Rayfield:Notify({Title = "error", Content = "connection error", Duration = 3})
         end
    end,
 })
 
 MiscTab:CreateButton({
-   Name = "Кикнуть себя",
+   Name = "kick yourself",
    Callback = function()
-        player:Kick("Вы кикнули себя через GUI")
+        player:Kick("see ya, bye")
    end,
 })
 
 MiscTab:CreateButton({
-   Name = "Уничтожить интерфейс (Destroy GUI)",
+   Name = "Destroy GUI",
    Callback = function()
         Rayfield:Destroy()
    end,
@@ -320,7 +319,7 @@ UIS.JumpRequest:Connect(function()
 end)
 
 NewTab:CreateToggle({
-   Name = "Бесконечный прыжок (Inf Jump)",
+   Name = "Inf Jump",
    CurrentValue = false,
    Flag = "InfJumpToggle",
    Callback = function(Value)
@@ -333,7 +332,7 @@ local origOutdoor = game.Lighting.OutdoorAmbient
 local origBrightness = game.Lighting.Brightness
 
 NewTab:CreateToggle({
-   Name = "Яркий свет (FullBright)",
+   Name = "FullBright",
    CurrentValue = false,
    Flag = "FullBrightToggle",
    Callback = function(Value)
@@ -350,7 +349,7 @@ NewTab:CreateToggle({
 })
 
 NewTab:CreateSlider({
-   Name = "Гравитация",
+   Name = "gravity",
    Range = {0, 500},
    Increment = 1,
    Suffix = "Gravity",
@@ -362,7 +361,7 @@ NewTab:CreateSlider({
 })
 
 NewTab:CreateSlider({
-   Name = "Поле зрения (FOV)",
+   Name = "FOV",
    Range = {70, 120},
    Increment = 1,
    Suffix = "FOV",
